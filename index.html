@@ -97,6 +97,32 @@ main{max-width:1240px;margin:0 auto;padding:0 24px 80px}
 .plate p{color:var(--muted);margin-top:12px;font-size:15px}
 .plate .cnt{margin-top:14px;font-size:14px;font-weight:600}
 .plate .cnt.ok{color:var(--done)}
+/* ---------- справка по инструментам ---------- */
+.tools{background:#fff;border:1.5px solid var(--line);border-radius:20px;margin-bottom:34px;overflow:hidden}
+.tools>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;padding:18px 22px}
+.tools>summary::-webkit-details-marker{display:none}
+.tools>summary .ico{width:44px;height:44px;border-radius:12px;background:var(--mist);display:grid;place-items:center;flex:none;color:var(--ink)}
+.tools>summary .ico svg{width:24px;height:24px}
+.tools>summary b{display:block;font-weight:600;font-size:17px}
+.tools>summary span.s{color:var(--muted);font-size:14.5px}
+.tools>summary .chev{margin-left:auto;font-size:14px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.tools[open]>summary{border-bottom:1.5px solid var(--line)}
+.tools .tb{padding:20px 22px 22px}
+.tools h4{font-size:15px;font-weight:600;color:var(--muted);margin:4px 0 12px}
+.tools h4:not(:first-child){margin-top:22px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.tool{display:flex;flex-direction:column;gap:6px;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink);transition:border-color .15s,background .15s}
+.tool:hover{border-color:var(--ink);background:var(--mist)}
+.tool .nm{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.tool .nm b{font-weight:600;font-size:16.5px}
+.tool .nm small{color:var(--muted);font-size:12.5px;white-space:nowrap}
+.tool .ds{font-size:14px;color:#33475f;line-height:1.4}
+.tool .pv{background:none;padding:0;margin:0;font-size:12.5px;font-weight:600;color:var(--done)}
+.tool .pv.code{color:var(--muted)}
+.tool .go{font-size:13.5px;font-weight:600;color:var(--ink2);margin-top:auto}
+.howto{margin-top:20px;background:var(--mist);border-radius:14px;padding:14px 18px;font-size:14.5px;line-height:1.55}
+.howto b{font-weight:600}
+.howto ol{margin:6px 0 0 20px}
 /* ---------- витрина ---------- */
 .gal-zone{padding:64px 0 0}
 .gal-head{display:flex;gap:24px;align-items:flex-end;flex-wrap:wrap;margin-bottom:28px}
@@ -365,7 +391,7 @@ main{max-width:1240px;margin:0 auto;padding:0 24px 80px}
 /* ================= СОДЕРЖАНИЕ МАРШРУТА (по слайдам 15–18) ================= */
 const OWN="Своя идея";
 const STEPS=[
- {id:"s1",short:"Старт",title:"Команда и продукт",lead:"Распределите роли и выберите, что будете прототипировать: один из примеров или свою задачу.",
+ {id:"s1",short:"Старт",title:"Старт: команда и продукт",lead:"Распределите роли и выберите, что будете прототипировать: один из примеров или свою задачу.",
   fields:[
    {id:"product",type:"radio",label:"Что прототипируем",hint:"Два варианта ниже — примеры. Можно взять свою задачу: то, чем вы сейчас занимаетесь, или то, что давно хотелось попробовать.",options:[
      ["Каталог промптов для педагогических дизайнеров","Интерактивный каталог промптов для решения задач педагогического дизайнера"],
@@ -391,7 +417,7 @@ const STEPS=[
   ]},
  {id:"s3",short:"Прототип",title:"Прототип",lead:"Соберите, запустите и доработайте прототип до трёх раз. Записывайте каждую версию промпта: она попадёт в паспорт и отчёт.",
   fields:[
-   {id:"tool",type:"text",label:"Инструмент и режим",hint:"Модель или сервис, режим, маршрут A, B, C или D"},
+   {id:"tool",type:"text",label:"Инструмент и режим",hint:"Сервис и режим; список инструментов со ссылками есть на станции «Старт»"},
    {id:"v1_res",type:"area",label:"Что получилось",group:"v1"},
    {id:"v2_prompt",type:"area",label:"Промпт v2",hint:"Что попросили исправить или добавить?",group:"v2"},
    {id:"v2_res",type:"area",label:"Что изменилось",group:"v2"},
@@ -535,6 +561,7 @@ function buildRoute(){
   const cnt=el("div","cnt","");cnt.id="cnt_"+s.id;pl.appendChild(cnt);
   sec.appendChild(pl);
   const fw=el("div","fields");sec.appendChild(fw);
+  if(s.id==="s1")fw.appendChild(buildTools());
   if(s.checklist){const c=el("div","checks");c.appendChild(el("h3",null,"Чек-лист проверки прототипа"));
    s.checklist.forEach((t,j)=>{const b=el("button","ck");b.type="button";b.id="ck_"+j;const bx=el("span","bx");bx.innerHTML='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';b.appendChild(bx);b.appendChild(el("span",null,t));b.appendChild(el("span","by",""));
     b.onclick=()=>{const on=!(ckData[j]&&ckData[j].on);ckData[j]=on?{on,by:state.name}:null;applyCk();Store.set(state.base+"/ck/"+j,on?{on:true,by:state.name}:null);markSaved()};c.appendChild(b)});
@@ -647,6 +674,38 @@ function paintStations(){const ok=state.ok||new Set();
  document.querySelectorAll(".st,.mini button").forEach(b=>{b.classList.toggle("ok",ok.has(b.dataset.s)&&b.dataset.s!==state.cur);b.classList.toggle("cur",b.dataset.s===state.cur)});
  const ms=[...document.querySelectorAll(".mini button")];document.querySelectorAll(".mini i").forEach((i,k)=>i.classList.toggle("ok",ok.has(ms[k].dataset.s)));
  const f=$("fill");if(f){const n=STATIONS.length-1;f.style.width="calc((100% - 48px) * "+Math.min(1,state.ratio||0).toFixed(3)+")"}}
+
+/* ================= СПРАВКА: ИНСТРУМЕНТЫ ================= */
+const TOOLS=[
+ {g:"Российские сервисы: работают без дополнительных настроек",items:[
+  ["GigaChat","Сбер","https://giga.chat","Вход по Сбер ID или номеру телефона. Хорошо понимает русский язык.",0],
+  ["Алиса AI","Яндекс","https://alice.yandex.ru","Вход через Яндекс ID. Есть также в Яндекс Браузере и приложении Алиса AI.",0]]},
+ {g:"Зарубежные сервисы",items:[
+  ["DeepSeek","DeepSeek","https://chat.deepseek.com","Сильная модель для кода и рассуждений. Регистрация по email.",0],
+  ["Qwen","Alibaba","https://chat.qwen.ai","Умеет показывать HTML-страницу прямо в чате. Регистрация по email.",1],
+  ["Kimi","Moonshot AI","https://www.kimi.com","Есть режим сборки сайтов и агент для многошаговых задач.",1],
+  ["GLM (Z.ai)","Z.ai","https://chat.z.ai","Чат на моделях GLM, есть режим сборки веб-приложений.",1],
+  ["Claude","Anthropic","https://claude.ai","Режим «Артефакты»: готовая страница открывается рядом с чатом.",1],
+  ["ChatGPT","OpenAI","https://chatgpt.com","Режим Canvas для работы с кодом и предпросмотра.",1],
+  ["Gemini","Google","https://gemini.google.com","Режим Canvas и предпросмотр веб-страниц.",1]]}
+];
+function buildTools(){
+ const d=el("details","tools");const sm=el("summary");
+ const ic=el("span","ico");ic.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>';sm.appendChild(ic);
+ const t=el("span");t.appendChild(el("b",null,"Где делать прототип: 9 ИИ-инструментов"));t.appendChild(el("span","s","Справка на случай, если не знаете, с чего начать. Выберите любой, к которому есть доступ."));sm.appendChild(t);
+ const ch=el("span","chev","Показать");sm.appendChild(ch);d.appendChild(sm);
+ d.addEventListener("toggle",()=>{ch.textContent=d.open?"Скрыть":"Показать"});
+ const tb=el("div","tb");
+ TOOLS.forEach(gr=>{tb.appendChild(el("h4",null,gr.g));const gd=el("div","tgrid");
+  gr.items.forEach(([n,m,u,ds,prev])=>{const a=el("a","tool");a.href=u;a.target="_blank";a.rel="noopener";
+   const nm=el("span","nm");nm.appendChild(el("b",null,n));nm.appendChild(el("small",null,m));a.appendChild(nm);
+   a.appendChild(el("span","ds",ds));
+   a.appendChild(el("span",prev?"pv":"pv code",prev?"Можно увидеть результат в самом сервисе":"Код нужно сохранить в файл и открыть"));
+   a.appendChild(el("span","go",u.replace(/^https:\/\/(www\.)?/,"")+" ↗"));gd.appendChild(a)});
+  tb.appendChild(gd)});
+ const h=el("div","howto");
+ h.appendChild(el("p",null,"Доступность зарубежных сервисов зависит от страны и сети, а регистрация может потребовать номер телефона. Не вводите в промпты персональные данные, пароли и ключи."));
+ tb.appendChild(h);d.appendChild(tb);return d}
 
 /* ================= ОТЧЁТ ================= */
 function reportModel(get,ck,team){
