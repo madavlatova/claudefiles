@@ -1,11 +1,11 @@
 // Настройки маршрутного листа.
-// apiKey и databaseURL взяты из вашего опросника (тот же проект Firebase).
+// apiKey и databaseURL — проект Firebase «marshrutlist».
 // teams: название команды (его видят студенты) и служебный email,
 // под которым вы заводите команду в Firebase → Authentication → Users.
 // Пароль задаётся там же, в консоли Firebase (не короче 6 символов), в этот файл его НЕ пишем.
 window.ROUTE_CONFIG = {
-  apiKey: "AIzaSyC_5ctvte__gZWt9CrBY09JcIW6KfFwod0",
-  databaseURL: "https://opros-seminar-default-rtdb.europe-west1.firebasedatabase.app",
+  apiKey: "AIzaSyDRHurWevBVxzjNKaGMr0BRhO6mZ9LOyBk",
+  databaseURL: "https://marshrutlist-ba78b-default-rtdb.firebaseio.com",
   hostEmail: "madavlatova1992@gmail.com",
   teams: [
     { name: "Команда 1",  email: "komanda1@example.com" },
