@@ -315,7 +315,7 @@ main{max-width:1240px;margin:0 auto;padding:0 24px 80px}
 
 <!-- ВХОД КОМАНДЫ -->
 <div id="vLogin" class="hidden auth">
- <div class="art"><div class="prog">Магистерская программа «Педагогическое образование: теория и практика обучения»</div>
+ <div class="art"><div class="prog">Магистерская программа «Педагогический дизайн: теория и практика обучения»</div>
   <div><h1>От промпта к прототипу</h1><p>Маршрутный лист команды. Все участники заполняют его одновременно, а отчёт собирается сам.</p></div></div>
  <div class="form"><form onsubmit="return false">
   <h2>Вход команды</h2><p class="sub">Выберите свою команду и введите пароль, который дал преподаватель.</p>
@@ -330,7 +330,7 @@ main{max-width:1240px;margin:0 auto;padding:0 24px 80px}
 
 <!-- ВХОД ПРЕПОДАВАТЕЛЯ -->
 <div id="vTLogin" class="hidden auth">
- <div class="art"><div class="prog">Магистерская программа «Педагогическое образование: теория и практика обучения»</div>
+ <div class="art"><div class="prog">Магистерская программа «Педагогический дизайн: теория и практика обучения»</div>
   <div><h1>Панель преподавателя</h1><p>Прогресс всех команд в реальном времени и выгрузка их отчётов.</p></div></div>
  <div class="form"><form onsubmit="return false">
   <h2>Вход преподавателя</h2><p class="sub">Тот же email и пароль Firebase, что и в опроснике.</p>
@@ -364,7 +364,7 @@ main{max-width:1240px;margin:0 auto;padding:0 24px 80px}
 <div id="vGallery" class="hidden">
  <div class="pubhero"><div class="in">
   <h1>Витрина прототипов</h1>
-  <p>Работы команд магистерской программы «Педагогическое образование: теория и практика обучения»: что прототипировали, для кого и как формулировали промпты. Чтобы оставить отзыв, <a href="#" id="galLogin">войдите как команда</a>.</p>
+  <p>Работы команд магистерской программы «Педагогический дизайн: теория и практика обучения»: что прототипировали, для кого и как формулировали промпты. Чтобы оставить отзыв, <a href="#" id="galLogin">войдите как команда</a>.</p>
  </div></div>
  <div class="pubwrap"><div class="cards" id="pubCards"></div></div>
 </div>
@@ -719,7 +719,7 @@ function reportModel(get,ck,team){
    {h:"Паспорт промпта",rows:[["Задача и этап проекта",g("p_task")],["Инструмент и режим",g("p_tool")||g("tool")],["Промпты v1–v3","Приведены в разделах «ТЗ-промпт» и «Прототип»"],["Что изменилось",g("p_changed")],["Проверено вручную",g("p_manual")],["Риски и ограничения",g("p_risks")],["Решения авторов",g("p_dec")],["Что сломалось и что доработаем",g("broke")]]}
   ]}}
 function renderSheet(sh,m){
- sh.textContent="";const rh=el("div","rh");rh.appendChild(el("small",null,"Магистерская программа «Педагогическое образование: теория и практика обучения». Практическая работа"));
+ sh.textContent="";const rh=el("div","rh");rh.appendChild(el("small",null,"Магистерская программа «Педагогический дизайн: теория и практика обучения». Практическая работа"));
  rh.appendChild(el("h3",null,"Отчёт: от промпта к прототипу"));const mt=el("div","meta");
  [["Команда",m.team],["Продукт",m.product||"не выбран"],["Дата",m.date]].forEach(([k,v])=>{const s=el("span");s.appendChild(el("b",null,k+": "));s.appendChild(document.createTextNode(v));mt.appendChild(s)});rh.appendChild(mt);sh.appendChild(rh);
  m.secs.forEach((s,i)=>{const h=el("h4");h.appendChild(el("span",null,String(i+1)));h.appendChild(document.createTextNode(s.h));sh.appendChild(h);
@@ -738,7 +738,7 @@ function reportMd(m){let o="# Отчёт: от промпта к прототи�
  return o}
 function reportDoc(m){
  const cell=v=>v?esc(v).replace(/\n/g,"<br>"):'<i style="color:#9aa8b8">не заполнено</i>';
- let b='<p style="color:#5B6B7F;font-size:10pt">Магистерская программа «Педагогическое образование: теория и практика обучения». Практическая работа</p><h1 style="color:#01294E;font-size:18pt;border-bottom:2pt solid #01294E;padding-bottom:6pt">Отчёт: от промпта к прототипу</h1>'+
+ let b='<p style="color:#5B6B7F;font-size:10pt">Магистерская программа «Педагогический дизайн: теория и практика обучения». Практическая работа</p><h1 style="color:#01294E;font-size:18pt;border-bottom:2pt solid #01294E;padding-bottom:6pt">Отчёт: от промпта к прототипу</h1>'+
   '<p><b>Команда:</b> '+esc(m.team)+'<br><b>Продукт:</b> '+esc(m.product||"не выбран")+'<br><b>Дата:</b> '+esc(m.date)+'</p>';
  m.secs.forEach((s,i)=>{b+='<h2 style="color:#01294E;font-size:13pt;margin-top:16pt">'+(i+1)+'. '+esc(s.h)+'</h2><table style="border-collapse:collapse;width:100%">';
   (s.rows||[]).forEach(([k,v])=>{b+='<tr><td style="width:34%;border:1px solid #D5E3F1;padding:5pt;font-weight:bold;vertical-align:top">'+esc(k)+'</td><td style="border:1px solid #D5E3F1;padding:5pt;vertical-align:top">'+cell(v)+'</td></tr>'});
